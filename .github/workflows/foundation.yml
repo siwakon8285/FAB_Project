@@ -1,4 +1,4 @@
-name: FAB API foundation
+name: FAB platform foundation
 on:
   push:
   pull_request:
@@ -23,3 +23,28 @@ jobs:
         env:
           RUSTUP_TOOLCHAIN: "1.98.0"
         run: make verify
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      RUSTUP_TOOLCHAIN: "1.98.0"
+    defaults:
+      run:
+        working-directory: frontend/web
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Install locked web dependencies
+        run: npm ci
+      - name: Lint, typecheck, test and build Next.js
+        run: npm run verify
+      - name: Prepare Rust API for browser tests
+        run: rustup toolchain install 1.98.0 --profile minimal
+      - name: Verify production build with local API and Chrome
+        run: npm run test:e2e
