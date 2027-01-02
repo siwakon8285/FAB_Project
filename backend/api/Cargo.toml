@@ -1,0 +1,11 @@
+[package]
+name = "fab-api"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
+serde_json = "=1.0.158"
+tokio = { version = "=1.55.1", features = ["macros", "net", "rt", "signal"] }
+uuid = { version = "=1.30.0", features = ["v4"] }

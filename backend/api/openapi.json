@@ -1,0 +1,35 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "FAB API", "version": "0.1.0"},
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "ตรวจเฉพาะการตอบ HTTP ของ API ไม่มีการตรวจฐานข้อมูลหรือบริการภายนอก",
+        "responses": {
+          "200": {
+            "description": "API ตอบสนอง",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["code", "message", "request_id"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {"const": "OK"},
+                    "message": {"const": "API is running"},
+                    "request_id": {"type": "string", "format": "uuid"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "headHealth",
+        "responses": {"200": {"description": "API ตอบสนองโดยไม่มี response body"}}
+      }
+    }
+  }
+}
